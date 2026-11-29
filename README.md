@@ -63,6 +63,6 @@ Après chaque test local, utiliser `Win + Shift + S`, sélectionner la zone à c
 
 ## Vérifications automatiques
 
-GitHub Actions exécute les tests des LAB2 à LAB4 avec Java 21, ceux des LAB5 à LAB7 avec Node.js 20 et ceux du LAB8 avec PHP 8.3. Le TP1 comprend les livrables Postman et un rapport.
+GitHub Actions exécute les tests des LAB2 à LAB4 avec Java 21, ceux des LAB5 à LAB7 avec Node.js 20 et ceux du LAB8 avec PHP 8.4. Le TP1 comprend les livrables Postman et un rapport.
 
 Les API des LAB2 et LAB5 conservent leurs données en mémoire uniquement : les données de test reviennent à leur état initial quand le serveur redémarre. Le LAB3 utilise MySQL pour conserver les données.
