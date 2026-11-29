@@ -64,3 +64,51 @@ jobs:
         run: |
           npm run swagger
           npm test
+
+  lab6-node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: lab6-node-mysql/package-lock.json
+      - name: Installer les dépendances
+        working-directory: lab6-node-mysql
+        run: npm ci
+      - name: Tester le LAB6
+        working-directory: lab6-node-mysql
+        run: npm test
+
+  lab7-node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: lab7-node-jwt/package-lock.json
+      - name: Installer les dépendances
+        working-directory: lab7-node-jwt
+        run: npm ci
+      - name: Tester le LAB7
+        working-directory: lab7-node-jwt
+        run: npm test
+
+  lab8-laravel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, sqlite3
+          coverage: none
+      - name: Installer les dépendances
+        working-directory: lab8-laravel-products
+        run: composer install --no-interaction --prefer-dist
+      - name: Tester le LAB8
+        working-directory: lab8-laravel-products
+        run: php artisan test

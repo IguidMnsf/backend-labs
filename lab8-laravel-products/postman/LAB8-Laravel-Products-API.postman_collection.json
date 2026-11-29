@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "LAB8-Laravel-Products-API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8000/api"},
+    {"key": "product_id", "value": "1"},
+    {"key": "category_id", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "Creer un produit",
+      "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('product_id', pm.response.json().data.id); }"]}}],
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}],
+        "body": {"mode":"raw","raw":"{\n  \"name\": \"Casque audio\",\n  \"description\": \"Bluetooth\",\n  \"price\": 49.90,\n  \"quantity\": 5,\n  \"category_id\": {{category_id}}\n}"},
+        "url": "{{base_url}}/products"
+      }
+    },
+    {"name":"Lister","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/products"}},
+    {"name":"Consulter","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/products/{{product_id}}"}},
+    {"name":"Modifier","request":{"method":"PATCH","header":[{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"price\":39.90,\"quantity\":7}"},"url":"{{base_url}}/products/{{product_id}}"}},
+    {"name":"Filtrer et trier","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/products?name=Lenovo&price_min=10&price_max=9000&sort=price,quantity&direction=desc"}},
+    {"name":"Pagination","request":{"method":"GET","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/products?page=2"}},
+    {"name":"Validation invalide","request":{"method":"POST","header":[{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"\",\"price\":-10,\"quantity\":-1}"},"url":"{{base_url}}/products"}},
+    {"name":"Supprimer","request":{"method":"DELETE","header":[{"key":"Accept","value":"application/json"}],"url":"{{base_url}}/products/{{product_id}}"}}
+  ]
+}
